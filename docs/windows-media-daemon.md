@@ -2,7 +2,14 @@
 
 The optional Rust tray app in [`daemon/`](../daemon/) targets Windows 11 x64 (AMD64) and handles voice-triggered media commands and configured local actions from a paired ESP32. Telegram, MQTT, and the dashboard do not trigger these actions. It preserves the ESP32's [`/v1/media` contract](media-control-https.md); `/v1/actions` accepts only locally configured action IDs, never executable paths or arguments.
 
-[Install](#install) · [LAN pairing](#pair-an-esp32-over-the-lan) · [Voice phrases](#voice-phrases-and-explicit-sync) · [Preview](../README.md#see-it-in-action) · [Troubleshooting](#esp-transport-diagnostics)
+[Install](#install) · [LAN pairing](#pair-an-esp32-over-the-lan) · [Voice phrases](#voice-phrases-and-explicit-sync) · [Preview](#preview) · [Troubleshooting](#esp-transport-diagnostics)
+
+## Preview
+
+<p align="center">
+  <img src="assets/windows-companion-overview.png" width="380" alt="Overview tab: HTTPS listener, Windows startup, and recent activity">
+  <img src="assets/windows-companion-actions.png" width="380" alt="Actions tab: configured PowerShell actions with voice phrases">
+</p>
 
 ## Install
 

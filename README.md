@@ -1,63 +1,57 @@
-# ESP32 PC Remote
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+    <img alt="ESP32 PC Remote: wake your PC by voice, Telegram or MQTT" src="docs/assets/banner-light.svg" width="100%">
+  </picture>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![ESP32-S3](https://img.shields.io/badge/Board-ESP32--S3-green)](https://www.espressif.com/)
-[![Telegram Bot](https://img.shields.io/badge/Telegram-Bot-0088cc)](docs/telegram.md)
-[![Dashboard](https://img.shields.io/badge/Dashboard-React%20%2B%20Vite-61dafb)](dashboard/README.md)
+<p align="center">
+  <b>An ESP32-S3 that wakes your PC when you say “Jarvis.”</b><br>
+  Add Telegram, MQTT, a private dashboard, and an optional Windows companion for voice-triggered media and custom actions.
+</p>
 
-**Wake your PC with “Jarvis,” Telegram, or MQTT. Add a private dashboard for MQTT wake control, and an optional Windows companion for voice-triggered media and custom actions.**
+<p align="center">
+  <a href="https://github.com/Jonathan0823/esp32-pc-remote/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Jonathan0823/esp32-pc-remote?label=release"></a>
+  <a href="https://github.com/Jonathan0823/esp32-pc-remote/actions/workflows/ci-firmware.yml"><img alt="Firmware CI" src="https://img.shields.io/github/actions/workflow/status/Jonathan0823/esp32-pc-remote/ci-firmware.yml?branch=main&label=firmware%20CI"></a>
+  <img alt="Board: ESP32-S3" src="https://img.shields.io/badge/board-ESP32--S3-555">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-An ESP32-S3 stays powered on your home network while your PC is off. It recognizes voice commands locally and sends Wake-on-LAN packets to your PC. Telegram, MQTT, and the web dashboard can wake the PC and show status; they do **not** control Windows media or launch scripts. Those actions are available by voice through the separately paired Windows companion.
+<p align="center">
+  <a href="#quickstart">Quickstart</a> •
+  <a href="docs/getting-started.md">Full setup guide</a> •
+  <a href="https://github.com/Jonathan0823/esp32-pc-remote/releases">Releases</a> •
+  <a href="#documentation">Docs</a>
+</p>
 
-Useful for gaming PCs, Moonlight/Sunshine streaming, home labs, and desktops you do not want to leave running all day. No inbound internet port forwarding is needed.
+<p align="center">
+  <img src="docs/assets/web-dashboard.gif" width="240" alt="Web dashboard showing PC wake controls and status">
+  <img src="docs/assets/windows-companion-actions.png" width="500" alt="Windows companion Actions tab with PowerShell actions and their voice phrases">
+</p>
 
-[Previews](#see-it-in-action) · [Quickstart](#quickstart-wake-your-pc-by-voice) · [Optional setup](#optional-setup) · [Commands](#everyday-commands) · [Troubleshooting](#troubleshooting) · [Documentation](#documentation)
+## Why ESP32 PC Remote
 
-## See it in action
+A gaming PC, Moonlight/Sunshine streaming host or home-lab desktop doesn't need to run all day if something on the network can switch it on. An ESP32-S3 stays powered on your LAN, listens for “Jarvis,” and sends the Wake-on-LAN packet.
 
-### Web dashboard
+- **Voice runs locally.** Speech recognition happens on the ESP32, with no cloud speech service.
+- **No port forwarding.** Telegram and MQTT reach the ESP32 from outside; nothing listens on the internet.
+- **Start small.** Voice wake works alone. Telegram, MQTT, the dashboard, the Windows companion, and Grafana are all optional.
+- **Light on Windows.** The companion used about 2.7 MB RAM and 0% CPU at idle in testing on a laptop and a desktop. These are observed results, not guarantees.
 
-Wake your PC and view status over MQTT.
+## Features
 
-![Web dashboard showing PC wake controls and status](docs/assets/web-dashboard.gif)
+- 🎙 **Wake by voice.** Say “Jarvis,” then “wake.” The LED turns blue while it listens and flashes green when the packet is sent.
+- 💬 **Telegram.** Send `/wake`, `/status` or `/ping` to your own bot, with a confirmation step before waking.
+- 📡 **MQTT and a private dashboard.** Wake the PC and see its status, ESP32 health, replies, events and logs from a browser over secure WebSocket.
+- 🖥 **Windows companion.** A Windows 11 x64 tray app that handles play/pause, next/back, mute and your own app, Batch or PowerShell actions, **by voice only**. Phrases sync to the ESP32 without reflashing.
+- 🩺 **Health monitoring.** Reset reason, heap, WiFi and uptime through Serial, Telegram or MQTT, with optional Grafana Cloud logging.
 
-### Windows companion
+<p align="center">
+  <img src="docs/assets/windows-companion-add-action.png" width="380" alt="Windows companion adding an application action with an optional voice phrase">
+  <img src="docs/assets/windows-companion-connection.png" width="380" alt="Windows companion Connection and security tab with listener address and client pairing">
+</p>
 
-Media and custom voice actions, configured in the Windows app.
-
-> **Screenshot coming soon:** the Actions tab with an example application and its spoken phrase.
-
-<!-- Replace the screenshot placeholder with docs/assets/windows-companion.png. Hide tokens and personal paths. -->
-
-### Voice demo
-
-“Jarvis” → blue listening LED → spoken command → PC wakes or a configured Windows action runs.
-
-> **Video coming soon:** a short recording with audio and captions showing the ESP32 and the actual result on the PC.
-
-<!-- Replace the video placeholder with a link to docs/assets/voice-demo.mp4 or an uploaded GitHub video. Label any skipped PC boot time. -->
-
-## What you can do
-
-| Feature | What you need |
-| --- | --- |
-| Say “Jarvis,” then “wake” to send a Wake-on-LAN request to your PC | ESP32-S3, I2S microphone, WiFi, and a WoL-capable PC |
-| Wake and check your PC through Telegram | A Telegram bot token and internet access |
-| Wake your PC and view status through MQTT | An MQTT broker and credentials |
-| Wake your PC and view status in the private dashboard | MQTT with secure WebSocket support; access control for a hosted dashboard |
-| Control media or run configured apps/scripts by voice | The optional Windows 11 x64 companion, running and paired over your LAN; voice only |
-| Monitor ESP32 health | Serial Monitor, Telegram, or MQTT/dashboard; optional Grafana Cloud logging |
-
-**Start with voice wake.** Telegram, MQTT, the dashboard, the Windows companion, and Grafana are optional. Speech recognition runs on the ESP32; it does not need a cloud speech service. Telegram and any remotely hosted services still need network connectivity.
-
-### Lightweight Windows companion
-
-- About **2.7 MB RAM**, with lower usage observed at idle
-- **0% CPU at idle**, with no observed CPU spikes while handling media requests or launching configured scripts
-- No noticeable gaming-performance impact in manual testing
-- Windows app features, media commands, and configured actions tested over the ESP32-to-Windows LAN connection
-
-**TL;DR:** Tested on two Windows machines—a laptop and a desktop PC. These are observed results, not guarantees for every system.
+> **Coming soon:** a short voice demo video.
 
 ## How it works
 
@@ -72,137 +66,40 @@ flowchart LR
     Companion -->|On the running PC| PC
 ```
 
-The ESP32 must have power and WiFi while the PC is off. The Windows companion is **not required for Wake-on-LAN** and cannot run actions while the PC is off.
+The ESP32 needs power and WiFi while the PC is off. The Windows companion is not needed for Wake-on-LAN, and it can only run actions while the PC is on.
 
-## Quickstart: wake your PC by voice
+## ESP32 PC Remote and ESP32 WoL Remote
 
-### 1. Prepare the hardware and PC
+This project grew out of [ESP32 WoL Remote](https://github.com/Jonathan0823/esp32-wake-on-lan-remote), which runs on any ESP32 but has no voice control.
 
-You need:
+| | [ESP32 WoL Remote](https://github.com/Jonathan0823/esp32-wake-on-lan-remote) | ESP32 PC Remote |
+|---|:---:|:---:|
+| Wake-on-LAN from Telegram and MQTT | ✓ | ✓ |
+| Private web dashboard | ✓ | ✓ |
+| Grafana Cloud logging | ✓ | ✓ |
+| Offline “Jarvis” voice commands | | ✓ |
+| Windows companion for media and custom actions | | ✓ |
+| LAN OTA firmware updates | | ✓ |
+| Board | any ESP32 | ESP32-S3 N16R8 + I2S microphone |
+| Build tool | Arduino CLI | PlatformIO |
 
-- **ESP32-S3-DevKitC-1 N16R8** (16 MB flash, 8 MB PSRAM), a USB data cable, and reliable power
-- An I2S microphone compatible with the firmware's 16 kHz, 32-bit, left-channel input
-- WiFi access on the PC's LAN
-- A PC with Wake-on-LAN enabled in its BIOS, OS, and network adapter
-- [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html) on the computer used to flash the board
+If you only have a plain ESP32 and don't want voice, use ESP32 WoL Remote.
 
-Connect the microphone with power disconnected:
+## Quickstart
 
-| Microphone connection | ESP32-S3 connection |
-| --- | --- |
-| BCLK / SCK | GPIO5 |
-| WS / LRCLK | GPIO6 |
-| DATA / SD (microphone output) | GPIO4 |
-| GND | GND |
-
-Use your microphone's datasheet for its supply voltage and left-channel selection wiring; the repository does not specify an exact microphone module. Do not connect a 5 V signal to an ESP32 GPIO.
-
-**Test Wake-on-LAN with another tool first.** Follow the [PC Wake-on-LAN setup guide](docs/wake-on-lan.md); if the PC cannot wake from another device on the LAN, fix that before configuring the ESP32.
-
-### 2. Download and configure
+You need an ESP32-S3-DevKitC-1 N16R8, an I2S microphone, a PC that already wakes from another Wake-on-LAN tool ([setup guide](docs/wake-on-lan.md)), and [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html).
 
 ```bash
 git clone https://github.com/Jonathan0823/esp32-pc-remote.git
 cd esp32-pc-remote
-cp config.example.h config.h
-```
-
-On Windows, use `Copy-Item config.example.h config.h` in PowerShell instead of `cp`.
-
-Edit `config.h`:
-
-| Setting | Value |
-| --- | --- |
-| `WIFI_SSID`, `WIFI_PASS` | Your home WiFi credentials |
-| `PC_MAC` | MAC address of the PC's WoL-enabled network adapter |
-| `WOL_BCAST` | Your LAN broadcast address, for example `192.168.1.255` for a `192.168.1.0/24` network |
-| `PC_NAME` | Optional display name for the PC |
-| `PC_IP`, `PC_TCP_PORT` | For status checks: a reserved PC IP and a TCP port that is actually open while the PC is running |
-
-Leave `BOT_TOKEN`, MQTT, `PC_MEDIA_HOST`, OTA, and Grafana settings blank for this first test. Keep `WOL_PORT` at its default of `9` unless your setup needs another port. `config.h` is ignored by Git; never share it or a firmware image containing your credentials.
-
-### 3. Build and flash over USB
-
-Run these commands from the repository root:
-
-```bash
-pio run
+cp config.example.h config.h   # set WIFI_SSID, WIFI_PASS, PC_MAC and WOL_BCAST
 pio run -t upload --upload-port /dev/ttyACM0
 pio device monitor --port /dev/ttyACM0 --baud 115200
 ```
 
-Replace `/dev/ttyACM0` with your board's serial port, such as `COM3` on Windows. Use `pio device list` to find it. PlatformIO downloads the pinned platform and declared libraries during the build.
+When Serial shows `[voice] listening for Jarvis`, say **“Jarvis,”** then **“wake.”**
 
-The normal USB upload includes the Jarvis speech models. App-only [LAN OTA](docs/ota.md) is available after provisioning, but does not update those models.
-
-### 4. Try your first wake
-
-1. Check Serial Monitor for `[voice] listening for Jarvis`.
-2. With the PC in a WoL-supported sleep/off state, say **“Jarvis.”** The LED turns blue; no command is sent yet.
-3. Say **“wake”** within about six seconds. A green flash means the ESP32 submitted the WoL packet.
-4. Verify that the PC actually wakes. Packet submission alone does not prove the PC is online.
-
-Each listening window accepts one command. If it times out, say “Jarvis” again. See the [Jarvis guide](docs/jarvis-wake-word.md) for model and recognition details.
-
-## Optional setup
-
-Changes to `config.h` require rebuilding and uploading the firmware.
-
-### Telegram: remote wake and status
-
-Create a bot with [@BotFather](https://t.me/BotFather), set `BOT_TOKEN` in `config.h`, then rebuild and upload. Open your bot and send `/help`, then `/wake`; confirm the request to send the packet.
-
-[Telegram setup guide →](docs/telegram.md)
-
-### MQTT and private web dashboard
-
-Configure `MQTT_BROKER`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASS`, and `MQTT_BASE_TOPIC` in `config.h`, then rebuild and upload. The dashboard connects to the same broker using MQTT over secure WebSocket; its base topic must match the firmware's.
-
-The dashboard provides wake confirmation, PC status, ESP32 diagnostics, events, replies, and logs. It does not control Windows media or run configured apps/scripts. Those actions are voice-triggered through the paired Windows companion. You can run the dashboard locally or deploy it to Cloudflare Pages with Cloudflare Access. Telegram and MQTT can both remain enabled.
-
-[MQTT setup and command reference →](docs/mqtt.md) · [Dashboard setup and deployment →](dashboard/README.md)
-
-### Windows companion: voice-triggered media and custom actions
-
-The optional Windows 11 x64 tray app in [`daemon/`](daemon/) handles media commands and locally configured application, Batch, and PowerShell actions **when invoked by voice through the ESP32**. Telegram, MQTT, and the dashboard cannot trigger these actions. Its listener starts paused and bound to localhost; LAN pairing is an explicit setup step.
-
-Follow the guide to install a CI build or build locally, choose a reserved private LAN IP, export the public CA certificate, and copy the pairing token into `config.h`. Rebuild/upload the ESP firmware and allow only the necessary private-LAN firewall access. Never forward the companion's port to the internet or disable TLS verification.
-
-For custom phrases: configure an action, assign its phrase, select **Save phrases**, then **Apply to ESP**, and say **“Jarvis,” then “update.”** Later phrase changes do not require reflashing. Up to 12 custom phrases are supported; see the guide for phrase rules.
-
-[Windows installation and setup →](docs/windows-media-daemon.md) · [LAN pairing steps →](docs/windows-media-daemon.md#pair-an-esp32-over-the-lan)
-
-### Grafana Cloud logging
-
-Optionally send boot, WiFi, and watchdog events to Grafana Cloud Loki. Set `GRAFANA_LOGS_URL`, `GRAFANA_LOGS_USER`, and `GRAFANA_LOGS_TOKEN` in `config.h`; leave them blank to disable logging.
-
-[Grafana setup guide →](docs/grafana.md)
-
-## Everyday commands
-
-Say **“Jarvis” first**, then one command:
-
-| Voice command | Result |
-| --- | --- |
-| `wake` | Submit a local Wake-on-LAN packet; no Windows companion needed |
-| `play` or `pause` | Toggle playback through the Windows companion; both currently send the same play/pause key |
-| `next` / `back` | Send next-track / previous-track media keys |
-| `mute` / `unmute` | Mute / unmute the Windows default audio endpoint |
-| `update` | Fetch and activate published custom phrases from the paired Windows companion |
-| Your configured phrase | Request the associated enabled Windows action |
-
-Telegram commands, when configured:
-
-| Command | Result |
-| --- | --- |
-| `/help` or `/start` | Show the menu |
-| `/ping` | Show ESP32 diagnostics |
-| `/status` | Show ESP32 health and PC status |
-| `/wake` | Request wake confirmation |
-| `/wake force` | Send a WoL packet immediately |
-| `/reboot` | Reboot the ESP32 |
-
-**LED feedback:** blue means listening. Green (voice), cyan (MQTT), or purple (Telegram) means a WoL packet was submitted. For media/custom actions, yellow means queued/accepted; white means Windows reported issuing the action, not that playback or the desired result occurred. Red means failure, rejection, or an unconfirmed outcome; it does not prove a Windows action did not occur.
+Microphone wiring, every setting, and the optional Telegram, MQTT, dashboard, Windows and Grafana setup are in the [full setup guide](docs/getting-started.md).
 
 ## Limitations and security
 
@@ -213,22 +110,13 @@ Telegram commands, when configured:
 - **Know the current TLS limitation:** the firmware's Telegram and MQTT clients use TLS but disable server-certificate verification. Do not assume they authenticate the remote server. The Windows media connection uses a paired CA and verifies the server.
 - **Trust configured actions:** Windows applications/scripts run as the logged-in user, not in a sandbox. An uncertain media/action request is not automatically retried or queued for later execution.
 
-## Troubleshooting
-
-| Problem | Check first |
-| --- | --- |
-| PC does not wake | Test another WoL tool; check BIOS/OS/NIC settings, ErP power-saving settings, `PC_MAC`, and `WOL_BCAST` |
-| “Jarvis” does not trigger listening | Check the Serial startup message, microphone wiring/channel selection, power, and background noise |
-| ESP32 keeps rebooting | Check Serial or Telegram `/ping` for reset reason; `brownout` suggests weak power, `task_wdt` indicates a watchdog reset |
-| PC appears offline but is running | Check its reserved IP, firewall, and whether `PC_TCP_PORT` accepts connections |
-| Telegram does not reply | Check `BOT_TOKEN`, WiFi/internet connectivity, and allow a few seconds for polling after boot |
-| MQTT/dashboard does not connect | Check broker credentials, TLS port (usually `8883` for firmware), dashboard secure WebSocket URL, matching base topic, and topic permissions |
-| Windows media/action request fails | Check listener address, private-LAN firewall, CA, token, and clock; use the [pairing troubleshooting guidance](docs/windows-media-daemon.md#pair-an-esp32-over-the-lan) rather than bypassing TLS |
-
 ## Documentation
 
 | Guide | Use it for |
 | --- | --- |
+| [Getting started](docs/getting-started.md) | Hardware, wiring, configuration, first wake, and optional setup |
+| [Commands and LED feedback](docs/commands.md) | Voice and Telegram commands, and what each LED colour means |
+| [Troubleshooting](docs/troubleshooting.md) | What to check first when something doesn't work |
 | [Wake-on-LAN setup](docs/wake-on-lan.md) | BIOS, Windows/Linux, network adapter, and TCP probe setup |
 | [Jarvis wake word](docs/jarvis-wake-word.md) | Speech model installation and recognition checks |
 | [Telegram](docs/telegram.md) | Bot creation and setup |

@@ -1,6 +1,6 @@
 # Hardware validation
 
-This developer acceptance checklist is separate from the [user quickstart](../README.md#quickstart-wake-your-pc-by-voice). Perform it only on hardware and a Windows PC you are authorized to use. Use disposable credentials for fixtures; do not use production tokens in tests. These are checks to perform, not a record of completed validation.
+This developer acceptance checklist is separate from the [user quickstart](getting-started.md#wake-your-pc-by-voice). Perform it only on hardware and a Windows PC you are authorized to use. Use disposable credentials for fixtures; do not use production tokens in tests. These are checks to perform, not a record of completed validation.
 
 - Confirm Serial prints `[voice] listening for Jarvis` after successful microphone/ESP_SR initialization.
 - Say “Jarvis”; verify a blue listening indication and no WoL packet yet.
