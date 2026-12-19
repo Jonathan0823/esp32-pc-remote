@@ -14,7 +14,7 @@ The per-user installer does not enable the listener, create firewall rules, elev
 
 ## Build from source
 
-Windows CI uses Rust 1.92.0/MSVC x64 and the shared `make check-daemon` and `make build-daemon` targets, then packages a per-user NSIS installer.
+Windows CI uses Rust 1.100.1/MSVC x64 and the shared `make check-daemon` and `make build-daemon` targets, then packages a per-user NSIS installer.
 
 ## Crash diagnostics
 
@@ -25,7 +25,7 @@ For crash diagnosis without building locally, download both artifacts from the *
 
 CI keeps release optimizations but enables full debug information and disables symbol stripping. Extract the symbols artifact with the EXE and PDB together. Quit the installed daemon and Settings first (otherwise the single-instance guard exits the new process), then launch the extracted EXE in WinDbg and reproduce the command. When it breaks on an access violation, run `.ecxr` followed by `kb` and share the stack text. Keep the EXE/PDB pair for that run; symbols from another build cannot reliably explain an old fault offset. Do not share raw memory dumps publicly: they may contain API tokens and TLS private keys. This adds diagnostic artifacts, not a crash fix.
 
-For a local Windows build, install GNU Make, Rust 1.92, Python 3, NSIS, and the MSVC build tools, then run from the repository root:
+For a local Windows build, install GNU Make, Rust 1.100, Python 3, NSIS, and the MSVC build tools, then run from the repository root:
 
 ```powershell
 make check-daemon

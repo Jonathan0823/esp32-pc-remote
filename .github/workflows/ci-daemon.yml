@@ -66,8 +66,9 @@ jobs:
           "app_version=$appVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
       - name: Install GNU Make
         run: choco install make --yes --no-progress
-      - uses: dtolnay/rust-toolchain@1.92.0
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.100.1
           targets: x86_64-pc-windows-msvc
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2

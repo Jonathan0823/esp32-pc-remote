@@ -38,7 +38,7 @@ make build-dashboard
 
 ### Windows companion
 
-On Windows with Rust 1.92, Python 3, and the MSVC C++ build tools installed, run from the repository root:
+On Windows with Rust 1.100, Python 3, and the MSVC C++ build tools installed, run from the repository root:
 
 ```powershell
 make check-daemon

@@ -25,8 +25,20 @@ mod tests {
             let icon = icon_data::from_png_bytes(bytes).unwrap();
             assert_eq!((icon.width, icon.height), (size, size));
             assert_eq!(icon.rgba.len(), (size * size * 4) as usize);
-            assert!(icon.rgba.chunks_exact(4).any(|pixel| pixel[3] == 0));
-            assert!(icon.rgba.chunks_exact(4).any(|pixel| pixel[3] == 255));
+            assert!(
+                icon.rgba
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .any(|pixel| pixel[3] == 0)
+            );
+            assert!(
+                icon.rgba
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .any(|pixel| pixel[3] == 255)
+            );
         }
     }
 }
