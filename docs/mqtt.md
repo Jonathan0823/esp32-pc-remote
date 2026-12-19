@@ -1,6 +1,6 @@
 # MQTT control
 
-Use MQTT to send wake commands and view device/PC status, or connect the [private web dashboard](../dashboard/README.md). MQTT and the dashboard do not control Windows media or launch configured applications/scripts; those actions are voice-triggered through the paired Windows companion. Start with the [firmware quickstart](../README.md#quickstart-wake-your-pc-by-voice), then configure the broker and rebuild/upload the firmware.
+Use MQTT to send wake commands and view device/PC status, or connect the [private web dashboard](../dashboard/README.md). MQTT and the dashboard do not control Windows media or launch configured applications/scripts; those actions are voice-triggered through the paired Windows companion. Start with the [firmware quickstart](getting-started.md#wake-your-pc-by-voice), then configure the broker and rebuild/upload the firmware.
 
 MQTT is optional. Configure these values in `config.h` to enable MQTT over TLS, normally on port `8883`:
 

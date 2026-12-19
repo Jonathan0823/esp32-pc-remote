@@ -26,6 +26,7 @@
 
 <p align="center">
   <img src="docs/assets/web-dashboard.gif" width="240" alt="Web dashboard showing PC wake controls and status">
+  <img src="docs/assets/windows-companion-actions.png" width="500" alt="Windows companion Actions tab with PowerShell actions and their voice phrases">
 </p>
 
 ## Why ESP32 PC Remote
@@ -45,7 +46,12 @@ A gaming PC, Moonlight/Sunshine streaming host or home-lab desktop doesn't need 
 - 🖥 **Windows companion.** A Windows 11 x64 tray app that handles play/pause, next/back, mute and your own app, Batch or PowerShell actions, **by voice only**. Phrases sync to the ESP32 without reflashing.
 - 🩺 **Health monitoring.** Reset reason, heap, WiFi and uptime through Serial, Telegram or MQTT, with optional Grafana Cloud logging.
 
-> **Coming soon:** a screenshot of the Windows companion and a short voice demo video.
+<p align="center">
+  <img src="docs/assets/windows-companion-add-action.png" width="380" alt="Windows companion adding an application action with an optional voice phrase">
+  <img src="docs/assets/windows-companion-connection.png" width="380" alt="Windows companion Connection and security tab with listener address and client pairing">
+</p>
+
+> **Coming soon:** a short voice demo video.
 
 ## How it works
 
