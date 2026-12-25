@@ -7,7 +7,9 @@
 # - Build command: npm run build
 # - Build output: dist
 
-name = "esp32-pc-remote-dashboard"
+name = "esp32-pc-remote"
 compatibility_date = "2026-07-10"
 [assets]
 directory = "./dist"
+# Serve index.html for app routes such as /about, so reload and direct links work.
+not_found_handling = "single-page-application"
