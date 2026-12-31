@@ -25,8 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/web-dashboard.gif" width="240" alt="Web dashboard showing PC wake controls and status">
-  <img src="docs/assets/windows-companion-actions.png" width="500" alt="Windows companion Actions tab with PowerShell actions and their voice phrases">
+  <img src="docs/assets/dashboard-and-companion.webp" width="100%" alt="The web dashboard on a phone, with its Wake PC button, beside the Windows companion listing voice actions">
 </p>
 
 ## Why ESP32 PC Remote
